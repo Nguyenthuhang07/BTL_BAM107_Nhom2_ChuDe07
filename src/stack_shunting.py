@@ -183,7 +183,7 @@ class ExpressionProcessor:
                 except ValueError:
                     if self.tra_cuu_bien is None:
                         raise NameError(f"Chua co gia tri cho bien '{tok}'")
-                    so = self.tra_cuu_bien(tok)
+                    so = self.tra_cuu_bien(str(tok))
                 st_gia_tri.push(so)
 
         if st_gia_tri.size() != 1:
