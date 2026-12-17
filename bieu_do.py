@@ -27,10 +27,10 @@ def bieu_do_thoi_gian():
             except ZeroDivisionError:
                 continue
         so_token = len(pr.tokenize(bieu_thuc))
-        tong_chuyen = 0
-        tong_tinh= 0
-        tong_dung_cay =0
-        tong_tinh_cay=0
+        tong_chuyen = []
+        tong_tinh= []
+        tong_dung_cay =[]
+        tong_tinh_cay=[]
         for i in range (so_lan):
             t1 = time.perf_counter() #thời gian chuyển trung tố sang hậu tố
             hau_to , lich_su_stack = pr.infix_to_postfix(bieu_thuc)
@@ -41,15 +41,15 @@ def bieu_do_thoi_gian():
             t4=time.perf_counter()
             eval_tree_iter(cay,vt)#thời gian tính giá trị cây
             t5=time.perf_counter()
-            tong_chuyen += t2 - t1
-            tong_tinh+= t3-t2
-            tong_dung_cay+= t4-t3
-            tong_tinh_cay+= t5-t4
+            tong_chuyen.append(t2 - t1)
+            tong_tinh.append(t3-t2)
+            tong_dung_cay.append(t4-t3)
+            tong_tinh_cay.append(t5-t4)
         #tính thời gian trung bình
-        tg_chuyen.append(tong_chuyen / so_lan*1000)
-        tg_tinh.append (tong_tinh / so_lan*1000)
-        tg_dung_cay.append(tong_dung_cay/so_lan*1000)
-        tg_tinh_cay.append(tong_tinh_cay/so_lan*1000)
+        tg_chuyen.append(min(tong_chuyen)*1000)
+        tg_tinh.append (min(tong_tinh)*1000)
+        tg_dung_cay.append(min(tong_dung_cay)*1000)
+        tg_tinh_cay.append(min(tong_tinh_cay)*1000)
         print('số token: ',so_token)
         print('thời gian chuyển biểu thức sang dạng hậu tố:',tg_chuyen[-1],'ms')
         print('thời gian tính:',tg_tinh[-1],'ms')
